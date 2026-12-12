@@ -10,4 +10,6 @@ pub enum UtilityError {
     SlugFormat(String),
     #[error("Empty Input For Slug")]
     SlugEmptyInput,
+    #[error("UUID Parse Error")]
+    UuidError(#[from] uuid::Error),
 }

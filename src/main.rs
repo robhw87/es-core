@@ -1,7 +1,6 @@
-//use adapters::{AppClock, AppConfig, AppState, cache::CacheEngine, db::AppDbPool, telemetry};
 use adapters::{AppConfig, telemetry};
+use chronoa::error::AppError;
 use clap::{Parser, Subcommand};
-use error::AppError;
 
 #[derive(Parser)]
 struct Cli {
@@ -11,8 +10,7 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Commands {
-    Scan { dir: String },
-    Commit,
+    Run,
 }
 
 #[tokio::main]
@@ -25,12 +23,7 @@ async fn main() -> Result<(), AppError> {
     //let clock = AppClock::new();
     //let state = AppState { cache, db, clock };
     match &cli.command {
-        Commands::Scan { dir } => {
-            services::handle_scan(dir).await?;
-        }
-        Commands::Commit => {
-            services::handle_commit("/home/rnz23/projects/arsip/.tmp/", "scan_report.json").await?;
-        }
+        Commands::Run => {}
     }
     Ok(())
 }

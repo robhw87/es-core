@@ -1,4 +1,7 @@
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+use super::RecordError;
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct RecordType(String);
 
@@ -19,7 +22,7 @@ impl RecordType {
     pub fn is_root(&self) -> bool {
         self.subdomain() == "main"
     }
-    pub fn as_str(&self) -> &str;
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
 }
-
-

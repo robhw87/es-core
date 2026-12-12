@@ -1,2 +1,1 @@
-pub mod dispatcher;
-pub use dispatcher::Command;
+pub mod entity;

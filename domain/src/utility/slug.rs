@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 pub struct Slugify(String);
 
 impl Slugify {
-    pub fn new(raw: impl AsRef<str>) -> Result<Self, UtilityError> {
+    pub fn new(raw: &str) -> Result<Self, UtilityError> {
         let trimmed = raw.trim().to_lowercase();
         if trimmed.is_empty() {
             Err(UtilityError::SlugEmptyInput)
@@ -21,5 +21,24 @@ impl Slugify {
 
     pub fn as_str(&self) -> &str {
         &self.0
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_slug() -> Result<(), Box<dyn std::error::Error>> {
+        let expected = "test_slug";
+        let test1 = Slugify::new("test slug")?;
+        let test2 = Slugify::new(" test slug")?;
+        let test3 = Slugify::new(" test slug ")?;
+        let test4 = Slugify::new("  TEST slug ")?;
+        assert_eq!(expected, test1.as_str());
+        assert_eq!(expected, test2.as_str());
+        assert_eq!(expected, test3.as_str());
+        assert_eq!(expected, test4.as_str());
+        Ok(())
     }
 }

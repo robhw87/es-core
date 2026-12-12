@@ -581,6 +581,7 @@ dependencies = [
  "serde_json",
  "thiserror",
  "time",
+ "tokio",
  "tracing",
  "tracing-subscriber",
  "uuid",

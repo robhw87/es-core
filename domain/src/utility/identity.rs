@@ -3,6 +3,8 @@ use std::fmt;
 use std::str::FromStr;
 use uuid::Uuid;
 
+use crate::utility::UtilityError;
+
 #[derive(Debug, Copy, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct Identity(Uuid);
@@ -38,8 +40,18 @@ impl fmt::Display for Identity {
 }
 
 impl FromStr for Identity {
-    type Err = uuid::Error;
+    type Err = UtilityError;
+
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Uuid::from_str(s).map(Self)
+        Uuid::from_str(s).map(Self).map_err(UtilityError::UuidError)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+
+    #[test]
+    fn test_id() -> Result<(), Box<dyn std::error::Error>> {
+        todo!()
     }
 }
