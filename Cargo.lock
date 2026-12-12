@@ -267,22 +267,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "chronoa"
-version = "0.1.0"
-dependencies = [
- "adapters",
- "clap",
- "criterion",
- "domain",
- "proptest",
- "services",
- "thiserror",
- "tokio",
- "tracing",
- "tracing-subscriber",
-]
-
-[[package]]
 name = "ciborium"
 version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -637,6 +621,22 @@ checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
  "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "es-core"
+version = "0.1.0"
+dependencies = [
+ "adapters",
+ "clap",
+ "criterion",
+ "domain",
+ "proptest",
+ "services",
+ "thiserror",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
 ]
 
 [[package]]
