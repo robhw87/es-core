@@ -24,9 +24,9 @@ impl RecordCommand for OrgsCommand {
     type Error = OrgsError;
     fn handle(&self) -> Result<Vec<Self::Event>, Self::Error> {
         match self {
-            OrgsCommand::Registration => self.handle_registration(),
-            OrgsCommand::CreateOrgContract => self.handle_create_contract(),
-            OrgsCommand::UpdateOrgContract => self.handle_update_contract(),
+            OrgsCommand::Registration => Self::handle_registration(),
+            OrgsCommand::CreateOrgContract => Self::handle_create_contract(),
+            OrgsCommand::UpdateOrgContract => Self::handle_update_contract(),
         }
     }
 }

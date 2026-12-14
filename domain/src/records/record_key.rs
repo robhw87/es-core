@@ -1,33 +1,78 @@
-use crate::utility::Identity;
+use super::RecordType;
+use serde::{Deserialize, Serialize};
+use uuid::Uuid;
 
-use super::{Entity, RecordType};
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct OrgId(pub Uuid);
 
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct SiteId(pub Uuid);
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct RecordId(pub Uuid);
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum Scope {
+    Org,
+    Site(SiteId),
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct RecordKey {
-    entity: Entity,
+    org: OrgId,
+    scope: Scope,
     record_type: RecordType,
-    record_id: Identity,
+    record_id: RecordId,
 }
 
 impl RecordKey {
-    pub fn new(entity: Entity, record_type: RecordType, record_id: Identity) -> Self {
+    pub fn org_scope(org: OrgId, record_type: RecordType, record_id: RecordId) -> Self {
         Self {
-            entity,
+            org,
+            scope: Scope::Org,
             record_type,
             record_id,
         }
     }
-}
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum ExpectedVersion {
-    NoStream,
-    Exact(u64),
-    Any,
-}
+    pub fn site_scope(
+        org: OrgId,
+        site: SiteId,
+        record_type: RecordType,
+        record_id: RecordId,
+    ) -> Self {
+        Self {
+            org,
+            scope: Scope::Site(site),
+            record_type,
+            record_id,
+        }
+    }
 
-impl ExpectedVersion {
-    pub fn requires_current(&self) -> bool {
-        todo!();
+    pub fn org(&self) -> &OrgId {
+        &self.org
+    }
+
+    pub fn scope(&self) -> Scope {
+        self.scope
+    }
+
+    pub fn site_id(&self) -> Option<SiteId> {
+        match self.scope {
+            Scope::Org => None,
+            Scope::Site(s) => Some(s),
+        }
+    }
+
+    pub fn record_type(&self) -> &RecordType {
+        &self.record_type
+    }
+
+    pub fn record_id(&self) -> &RecordId {
+        &self.record_id
+    }
+
+    pub fn is_org_scope(&self) -> bool {
+        matches!(self.scope, Scope::Org)
     }
 }

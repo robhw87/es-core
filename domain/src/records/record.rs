@@ -1,20 +1,10 @@
-use super::{RecordEvent, RecordKey, RecordType};
-use uuid::Uuid;
+use super::{RecordEvent, RecordType};
+use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Clone)]
-pub struct Records<E>
-where
-    E: RecordEvent,
-{
-    pub event_id: Uuid,
-    pub record_key: RecordKey,
-    pub sequence_number: u64,
-    pub event_type: E,
-}
-
-pub trait Record: Default + Clone + Send + Sync {
+pub trait Record: Default + Clone + Send + Sync + Serialize + for<'de> Deserialize<'de> {
     type Event: RecordEvent;
-    fn record_type(&self) -> RecordType;
+
+    fn record_type() -> RecordType;
     fn apply(&mut self, event: &Self::Event);
 }
 

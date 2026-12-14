@@ -1,6 +1,6 @@
 use thiserror::Error;
 
-#[derive(Debug, Error, Clone, PartialEq, Eq)]
+#[derive(Debug, Error)]
 pub enum RecordError {
     #[error("validation failed: {0}")]
     Validation(String),
@@ -14,12 +14,20 @@ pub enum RecordError {
     Conflict(String),
     #[error("unauthorized")]
     Unauthorized,
-    #[error("Invalid Record Type")]
-    InvalidRecordType, // bad "domain|sub" string
+    #[error("Invalid Record Type: {0}")]
+    InvalidRecordType(String),
     #[error("Invalid Principal")]
-    InvalidPrincipal, // JWT claim missing/nil
+    InvalidPrincipal,
     #[error("Rule Violation")]
-    RuleViolation(String), // Phase 3: invariant registry
+    RuleViolation(String),
+    #[error("serialization error: {0}")]
+    Serde(#[from] serde_json::Error),
+    #[error("command error: {0}")]
+    Command(String),
+    #[error("concurrency conflict: expected seq {expected}, found {found}")]
+    Concurrency { expected: u64, found: u64 },
+    #[error("store error: {0}")]
+    Other(String),
 }
 
 impl RecordError {
