@@ -1,15 +1,14 @@
-use crate::records::{RecordCtx, RecordType};
+use crate::records::RecordType;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub struct OrgsBase {
+pub struct OrgsContract {
     pub rec_type: RecordType,
-    pub rec_ctx: RecordCtx<OrgsBasePayload, OrgsBaseMetadata>,
+    pub version: u32,
 }
 
-impl OrgsBase {}
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub struct OrgsBasePayload {}
+pub struct OrgsContractPayload {}
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub struct OrgsBaseMetadata {}
+pub struct OrgsContractMetadata {}

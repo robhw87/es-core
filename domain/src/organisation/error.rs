@@ -8,4 +8,6 @@ pub enum OrgsError {
     UtilityError(#[from] crate::utility::UtilityError),
     #[error("Utility Error")]
     RecordError(#[from] crate::records::RecordError),
+    #[error("Version Is Not Defined")]
+    UnknownVersion,
 }

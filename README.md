@@ -1,8 +1,11 @@
-# Chronoa
+# Event Source Core (ES-Core)
 
-**A multi-tenant, event-sourced ERP platform built in Rust.**
+es-core is shorts of event source core,
+minimal core for creating an event source application.
 
-Chronoa records every business fact as an immutable event,
+The name will be more shortened as "ESC"
+
+ESC records every business fact as an immutable event,
 reconstructs state by replaying those events,
 and keeps every read model rebuildable from the log.
 It is designed to grow one domain at a time
@@ -10,10 +13,10 @@ simple where it can be, partitioned where it must be.
 
 ---
 
-## Why Chronoa
+## Why ESC
 
 Most ERP systems store _current state_ and overwrite it.
-Chronoa stores _what happened_, permanently. That gives you:
+ESC stores _what happened_, permanently. That gives you:
 
 - **A complete audit trail**  
   every change is a fact in an append-only log, not a row that got overwritten.
@@ -53,9 +56,9 @@ Each record has one or more **streams**, addressed by:
 (org_id, site_id, record_type, record_id, sequence_number)
 ```
 
-A domain starts as a single root stream (`items|main`).
+A domain starts as a single root stream (`entity|base`).
 When a concern needs its own lifecycle — its own concurrency,
-its own state — it becomes a **satellite** stream (`items|mrp`, `items|suppliers`)
+its own state — it becomes a **satellite** stream (`entity|contract`)
 that shares the root's `record_id` and references it.
 Satellites are created lazily, only when used.
 
@@ -89,29 +92,9 @@ and both are disposable: correctness never depends on them.
 - **Adapters** — Postgres event store, event bus, HTTP handlers, JWT auth.
 - **App** — the composition root that wires everything together.
 - **CLI** — the single entrypoint
-  (`chronoa webserver run`, `chronoa identity user create`, …).
+  (`esc webserver run`, `esc identity user create`, …).
 
-Full details, diagrams, and design decisions live in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
-
----
-
-## Workspace layout
-
-```
-crates/
-  domain/        pure record model + domains (identity, items, purchase, …)
-  services/      dispatcher, dependency graph, projection runners
-  adapters/      Postgres event store, event bus, HTTP, auth
-  app/           composition root (wires adapters + services)
-  cli/           the `chronoa` binary — server, admin, and client commands
-  api-types/     wire DTOs shared with clients
-
-clients/
-  web/           (separate workspace)
-```
-
-Clients share only `api-types` and talk to the server over HTTP.
-They never depend on `domain`.
+Full details, diagrams, and design decisions will be documented inside docs dir.
 
 ---
 
@@ -128,8 +111,7 @@ They never depend on `domain`.
 
 ## Status
 
-Chronoa is in early development. The core event model, event store, and identity domain are the first milestones; additional domains (items, purchase, sales, accounting & finance, inventory, quality, CMS) follow incrementally.
+ESC will focus developing the minimal event source core only.
+As example there will be added 1 domain which is CMS domain.
 
 ---
-
-_Named for Chronoa, the Supreme Kai of Time — because in an event-sourced system, time is the thing you never lose._

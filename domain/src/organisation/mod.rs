@@ -1,6 +1,10 @@
+pub mod record;
+pub use record::OrgsRecord;
 pub mod error;
 pub use error::OrgsError;
+pub mod cmd;
+pub use cmd::OrgsCommand;
 pub mod event;
 pub use event::OrgsEvent;
-pub mod model;
-pub use model::{OrgsBase, OrgsContract};
+pub mod context;
+pub use context::{OrgsBase, OrgsContract};

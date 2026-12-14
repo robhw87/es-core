@@ -1,15 +1,21 @@
-use super::{RecordError, RecordEvent, RecordType};
+use super::{RecordEvent, RecordKey, RecordType};
+use uuid::Uuid;
+
+#[derive(Debug, Clone)]
+pub struct Records<E>
+where
+    E: RecordEvent,
+{
+    pub event_id: Uuid,
+    pub record_key: RecordKey,
+    pub sequence_number: u64,
+    pub event_type: E,
+}
 
 pub trait Record: Default + Clone + Send + Sync {
     type Event: RecordEvent;
-    type Command: Clone + core::fmt::Debug;
-    type Error: core::fmt::Debug + core::fmt::Display;
-    fn record_type() -> RecordType;
+    fn record_type(&self) -> RecordType;
     fn apply(&mut self, event: &Self::Event);
-    fn handle(&self, command: &Self::Command) -> Result<NonEmpty<Self::Event>, RecordError>;
-    fn is_retired(&self) -> bool {
-        false
-    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]

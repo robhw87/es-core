@@ -1,4 +1,4 @@
-use super::{RecordKey, RecordType};
+use super::RecordKey;
 use time::OffsetDateTime;
 use uuid::Uuid;
 
@@ -7,30 +7,14 @@ pub trait RecordEvent:
 {
     type Ctx: Clone + Send + Sync + serde::Serialize + serde::de::DeserializeOwned + std::fmt::Debug;
     type Error: std::error::Error + Send + Sync + 'static;
-
     fn event_type(&self) -> &'static str;
-    fn event_version(&self) -> Result<Self::Ctx, Self::Error>;
     fn occurred_at(&self) -> OffsetDateTime;
 }
-#[derive(Debug, Clone)]
-pub struct StoredEvent<E> {
-    pub event_id: Uuid,
-    pub record_key: RecordKey,
-    pub sequence_number: u64,
-    pub event_type: String,
-    pub event_version: u32,
-    pub occurred_at: OffsetDateTime,
-    pub created_at: OffsetDateTime,
-    pub event: E,
-}
 
-impl<E: RecordEvent> StoredEvent<E> {
-    pub fn record_type(&self) -> &RecordType {
-        todo!()
-    }
-    pub fn event_type_str(&self) -> &str {
-        todo!()
-    }
+pub trait RecordCommand: Clone + Send + Sync + std::fmt::Debug {
+    type Event: RecordEvent;
+    type Error: std::error::Error + Send + Sync + 'static;
+    fn handle(&self) -> Result<Vec<Self::Event>, Self::Error>;
 }
 
 #[derive(Debug, Clone)]
@@ -45,6 +29,29 @@ pub struct Envelope {
     pub payload: serde_json::Value,
     pub metadata: serde_json::Value,
 }
+
+// #[derive(Debug, Clone)]
+// pub struct StoredEvent<E> {
+//     pub event_id: Uuid,
+//     pub record_key: RecordKey,
+//     pub sequence_number: u64,
+//     pub event_type: String,
+//     pub event_version: u32,
+//     pub occurred_at: OffsetDateTime,
+//     pub created_at: OffsetDateTime,
+//     pub event: E,
+// }
+//
+// impl<E: RecordEvent> StoredEvent<E> {
+//     pub fn record_type(&self) -> &RecordType {
+//         todo!()
+//     }
+//     pub fn event_type_str(&self) -> &str {
+//         todo!()
+//     }
+// }
+
+//
 // pub trait RecordEvent:
 //     Clone + Send + Sync + serde::Serialize + serde::de::DeserializeOwned + std::fmt::Debug
 // {
