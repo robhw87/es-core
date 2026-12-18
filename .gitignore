@@ -4,4 +4,4 @@ target/
 docs_old/
 */old
 .env
-./.github/workflows
+./.github/
