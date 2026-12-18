@@ -1,7 +1,7 @@
 use super::{RecordEvent, RecordType};
 use serde::{Deserialize, Serialize};
 
-pub trait Record: Default + Clone + Send + Sync + Serialize + for<'de> Deserialize<'de> {
+pub trait Aggregate: Default + Clone + Send + Sync + Serialize + for<'de> Deserialize<'de> {
     type Event: RecordEvent;
 
     fn record_type() -> RecordType;

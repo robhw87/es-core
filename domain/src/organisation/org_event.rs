@@ -1,33 +1,28 @@
-use super::{OrgsBase, OrgsContract, OrgsError};
+use super::{OrgBase, OrgContract, OrgError};
 use crate::records::RecordEvent;
 use serde::{Deserialize, Serialize};
-use time::OffsetDateTime;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub enum OrgsEvent {
-    Registered(OrgsCtx),
-    ContractCreated(OrgsCtx),
-    ContactUpdated(OrgsCtx),
+pub enum OrgEvent {
+    Registered(OrgCtx),
+    ContractCreated(OrgCtx),
+    ContactUpdated(OrgCtx),
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub enum OrgsCtx {
-    Base(OrgsBase),
-    Contract(OrgsContract),
+pub enum OrgCtx {
+    Base(OrgBase),
+    Contract(OrgContract),
 }
 
-impl RecordEvent for OrgsEvent {
-    type Ctx = OrgsCtx;
-    type Error = OrgsError;
+impl RecordEvent for OrgEvent {
+    type Ctx = OrgCtx;
+    type Error = OrgError;
     fn event_type(&self) -> &'static str {
         match self {
-            OrgsEvent::Registered(_) => "orgs.registered",
-            OrgsEvent::ContractCreated(_) => "orgs.contract_created",
-            OrgsEvent::ContactUpdated(_) => "orgs.contract_updated",
+            OrgEvent::Registered(_) => "org.registered",
+            OrgEvent::ContractCreated(_) => "org.contract_created",
+            OrgEvent::ContactUpdated(_) => "org.contract_updated",
         }
-    }
-
-    fn occurred_at(&self) -> OffsetDateTime {
-        todo!()
     }
 }

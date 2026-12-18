@@ -1,7 +1,7 @@
 use thiserror::Error;
 
 #[derive(Debug, Error)]
-pub enum RecordError {
+pub enum EngineError {
     #[error("validation failed: {0}")]
     Validation(String),
     #[error("invariant violated: {0}")]
@@ -15,7 +15,7 @@ pub enum RecordError {
     #[error("unauthorized")]
     Unauthorized,
     #[error("Invalid Record Type: {0}")]
-    InvalidRecordType(String),
+    InvalidType(String),
     #[error("Invalid Principal")]
     InvalidPrincipal,
     #[error("Rule Violation")]
@@ -24,30 +24,18 @@ pub enum RecordError {
     Serde(#[from] serde_json::Error),
     #[error("command error: {0}")]
     Command(String),
-    #[error("concurrency conflict: expected seq {expected}, found {found}")]
-    Concurrency { expected: u64, found: u64 },
+    #[error("concurrency conflict: expected seq {expected}, found {actual}")]
+    ConcurrencyConflict { expected: u64, actual: u64 },
     #[error("store error: {0}")]
     Other(String),
-}
-
-impl RecordError {
-    pub fn validation(msg: impl Into<String>) -> Self {
-        Self::Validation(msg.into())
-    }
-
-    pub fn invariant(msg: impl Into<String>) -> Self {
-        Self::InvariantViolation(msg.into())
-    }
-
-    pub fn invalid_id(msg: impl Into<String>) -> Self {
-        Self::InvalidId(msg.into())
-    }
-
-    pub fn conflict(msg: impl Into<String>) -> Self {
-        Self::Conflict(msg.into())
-    }
-
-    pub fn not_found() -> Self {
-        Self::NotFound
-    }
+    #[error("Invalid Data Append: {0}")]
+    InvalidAppend(String),
+    #[error("Deserialize Failed: {0}")]
+    Deserialize(String),
+    #[error("Server Error: {0}")]
+    Backend(String),
+    #[error("Bus Publish Failed: {0}")]
+    Publish(String),
+    #[error("Bus Subscribe Error: {0}")]
+    Subscribe(String),
 }

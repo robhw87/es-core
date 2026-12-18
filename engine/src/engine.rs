@@ -10,13 +10,13 @@ impl<S: EventStore> Engine<S> {
         Self { store }
     }
 
-    pub fn execute<C>(&self, agg: &RecordKey, cmd: C) -> Result<Vec<C::Event>, RecordError>
+    pub fn execute<C>(&self, key: &RecordKey, cmd: C) -> Result<Vec<C::Event>, RecordError>
     where
         C: RecordCommand,
         C::State: Record<Event = C::Event>,
     {
         let mut state = C::State::default();
-        let existing = self.store.load(agg)?;
+        let existing = self.store.load(key)?;
         for stored in &existing {
             let ev: C::Event = from_value(stored.payload.clone())?;
             state.apply(&ev);
@@ -28,7 +28,7 @@ impl<S: EventStore> Engine<S> {
 
         let next_seq = existing.last().map(|e| e.sequence_number + 1).unwrap_or(1);
 
-        self.store.append(agg, next_seq, &events)?;
+        self.store.append(key, next_seq, &events)?;
 
         Ok(events)
     }

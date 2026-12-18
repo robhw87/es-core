@@ -2,7 +2,7 @@ use crate::records::RecordType;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub struct OrgsContract {
+pub struct OrgContractV1 {
     pub rec_type: RecordType,
     pub version: u32,
 }
