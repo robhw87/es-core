@@ -5,3 +5,4 @@ docs_old/
 */old
 .env
 ./.github/
+./.github/workflows/
