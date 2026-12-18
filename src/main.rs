@@ -1,6 +1,6 @@
 use adapters::{AppConfig, telemetry};
-use chronoa::error::AppError;
 use clap::{Parser, Subcommand};
+use escore::error::AppError;
 
 #[derive(Parser)]
 struct Cli {

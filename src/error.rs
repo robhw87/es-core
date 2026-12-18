@@ -1,5 +1,4 @@
 use adapters;
-use domain;
 use thiserror::Error;
 
 #[derive(Debug, Error)]
@@ -10,6 +9,6 @@ pub enum AppError {
     ConfigError(#[from] adapters::config::ConfigError),
     #[error("Database Connection error: {0}")]
     DbError(#[from] adapters::db::DbError),
-    #[error("Record Engine error: {0}")]
-    RecordError(#[from] domain::records::RecordError),
+    #[error("Engine error: {0}")]
+    EngineError(#[from] engine::EngineError),
 }
