@@ -24,13 +24,3 @@ pub use events::{Event, EventEnvelope};
 pub use scope::StreamScope;
 pub use store::{EventStore, ExpectedVersion, InMemoryEventStore};
 pub use transformer::{StoredEvent, UncommittedEvent};
-
-#[cfg(test)]
-mod tests {
-    // use super::*;
-
-    #[test]
-    fn it_works() {
-        todo!()
-    }
-}

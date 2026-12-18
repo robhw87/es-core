@@ -15,3 +15,24 @@ impl StreamScope {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use uuid::Uuid;
+
+    #[test]
+    fn stream_scope_table_name() {
+        let entity_id = Uuid::new_v4();
+        let scope = StreamScope::Entity { entity_id };
+        assert_eq!(scope.table_name(), "entity_events");
+    }
+
+    #[test]
+    fn entity_site_scope_table_name() {
+        let entity_id = Uuid::new_v4();
+        let site_id = Uuid::new_v4();
+        let scope = StreamScope::EntitySite { entity_id, site_id };
+        assert_eq!(scope.table_name(), "site_events");
+    }
+}
