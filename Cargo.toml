@@ -1,0 +1,58 @@
+[workspace]
+resolver = "3"
+members = ["adapters/mysql", "adapters/psql", "domain", "engine"]
+
+[package]
+name = "escore"
+version = "0.1.0"
+edition = "2024"
+
+[workspace.dependencies]
+domain = { path = "/home/rnz23/projects/es-core/domain" }
+engine = { path = "/home/rnz23/projects/es-core/engine" }
+# esc-mysql = { path = "/home/rnz23/projects/es-core/adapters/mysql" }
+# esc-psql = { path = "/home/rnz23/projects/es-core/adapters/psql" }
+tokio = { version = "1.55.0", features = ["full", "tracing"] }
+# -- serde
+serde = { version = "1.0.230", features = ["derive"] }
+# serde_json = "1.0.157"
+uuid = { version = "1.30.0", features = ["v4", "v7", "serde"] }
+time = { version = "0.3.55", features = [
+  "formatting",
+  "local-offset",
+  "parsing",
+  "serde",
+  "macros",
+] }
+# -- databases
+# sqlx = { version = "0.9.1", features = [
+#   "postgres",
+#   "runtime-tokio",
+#   "time",
+#   "uuid",
+# ] }
+# -- tracing 
+tracing-subscriber = { version = "0.3.24", features = [
+  "env-filter",
+  "fmt",
+  "json",
+  "time",
+] }
+tracing = "0.1.45"
+# -- environment 
+# envy = "0.4.2"
+# dotenvy = "0.15.7"
+# -- error handle
+thiserror = "2.0.24"
+
+# -- dev-dependencies
+[dev-dependencies]
+criterion = "0.8.2"
+
+[dependencies]
+domain = { workspace = true }
+engine = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+thiserror = { workspace = true }
